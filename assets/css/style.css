@@ -1,0 +1,95 @@
+/* Configurações gerais */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f3f4f6;
+  color: #1f2937;
+}
+
+/* Cabeçalho */
+header {
+  background-color: #2563eb;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 24px;
+}
+
+/* Navegação entre abas */
+.navegacao-abas {
+  display: flex;
+  background-color: white;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.botao-aba {
+  flex: 1;
+  padding: 15px;
+  border: none;
+  background-color: transparent;
+  color: #6b7280;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.opcao-aba-ativa {
+  color: #2563eb;
+  font-weight: bold;
+  border-bottom: 3px solid #2563eb;
+}
+
+/* Conteúdo principal */
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.tela h2 {
+  margin-bottom: 20px;
+  font-size: 20px;
+}
+
+/* Opções de cadastro */
+.opcoes-cadastro {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.opcoes-cadastro button {
+  padding: 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #2563eb;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.opcoes-cadastro button:active {
+  background-color: #1d4ed8;
+}
+
+/* Área de cadastro e histórico */
+#areaCadastro,
+#listaCompras {
+  margin-top: 20px;
+  padding: 16px;
+  background-color: white;
+  border-radius: 8px;
+}
+
+/* Elementos ocultos */
+.tela-oculta {
+  display: none;
+}

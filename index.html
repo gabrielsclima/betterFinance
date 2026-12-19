@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2563eb" />
+    <title>Meu Controle</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+
+  <body>
+    <header>
+      <h1>Meu Controle</h1>
+    </header>
+    <nav class="navegacao-abas">
+      <button id="abaCadastrar" class="botao-aba opcao-aba-ativa">
+        Cadastrar
+      </button>
+      <button id="abaHistorico" class="botao-aba">Histórico</button>
+    </nav>
+
+    <main>
+      <!-- Tela de cadastro -->
+      <section id="telaCadastrar" class="tela">
+        <h2>Nova compra</h2>
+
+        <div class="opcoes-cadastro">
+          <button id="botaoNotaFiscal">Ler QR Code da nota fiscal</button>
+          <button id="botaoCadastroManual">Cadastrar manualmente</button>
+        </div>
+
+        <div id="areaCadastro">
+          <p>Escolha uma opção para começar.</p>
+        </div>
+      </section>
+
+      <!-- Tela de histórico -->
+      <section id="telaHistorico" class="tela tela-oculta">
+        <h2>Histórico de compras</h2>
+
+        <div id="listaCompras">
+          <p>Nenhuma compra cadastrada.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="assets/js/database.js"></script>
+    <script src="assets/js/purchases.js"></script>
+    <script src="assets/js/scanner.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+# Dependências
+node_modules/
+
+# Configurações locais
+.env
+.env.*
+!.env.example
+
+# Configurações da Vercel
+.vercel/
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Arquivos temporários
+*.tmp
+*.bak
