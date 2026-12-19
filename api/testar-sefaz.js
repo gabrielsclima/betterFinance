@@ -59,14 +59,18 @@ module.exports = async function (requisicao, resposta) {
       encontrouTSPD,
     });
   } catch (erro) {
-    console.error("Erro na consulta:", erro);
+    console.error("Erro na consulta:", {
+      nome: erro.name,
+      mensagem: erro.message,
+      causa: erro.cause?.message,
+      codigo: erro.cause?.code,
+    });
 
     return resposta.status(500).json({
       erro: "Não foi possível consultar a SEFAZ.",
-      detalhe:
-        erro.name === "TimeoutError"
-          ? "A consulta excedeu o tempo limite."
-          : erro.message,
+      detalhe: erro.message,
+      causa: erro.cause?.message || null,
+      codigo: erro.cause?.code || null,
     });
   }
 };
