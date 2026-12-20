@@ -6,30 +6,56 @@ module.exports = async function (requisicao, resposta) {
     });
   }
 
+  // Recebe a chave da nota fiscal
+  const chave = requisicao.body?.chave;
+
+  // Valida se a chave possui 44 números
+  if (!/^\d{44}$/.test(chave || "")) {
+    return resposta.status(400).json({
+      erro: "Chave NFC-e inválida.",
+    });
+  }
+
   try {
-    console.log("Iniciando consulta à PokeAPI");
+    // Monta o endereço oficial da SEFAZ-SP
+    const url = new URL(
+      "https://www.nfce.fazenda.sp.gov.br/NFCeConsultaPublica/Paginas/ConsultaQRCode.aspx",
+    );
 
-    // Endereço da PokeAPI
-    const url = "https://pokeapi.co/api/v2/pokemon/pikachu/";
+    url.searchParams.set("p", `${chave}|3|1`);
 
-    // Consulta a PokeAPI
+    console.log("Iniciando consulta à SEFAZ:", url.hostname);
+
+    const inicio = Date.now();
+
+    // Consulta a SEFAZ
     const consulta = await fetch(url);
 
-    console.log("Resposta recebida da PokeAPI!");
-    console.log("Status HTTP:", consulta.status);
+    console.log("Resposta recebida da SEFAZ!", {
+      status: consulta.status,
+      duracao: Date.now() - inicio,
+    });
 
-    // Recebe os dados JSON
-    const dados = await consulta.json();
+    // Recebe o HTML
+    const html = await consulta.text();
 
-    // Devolve algumas informações do Pokémon
+    // Verifica se a página contém a tabela de produtos
+    const encontrouTabela = html.includes('id="tabResult"');
+
+    // Conta as linhas de produtos
+    const produtos = html.match(/<tr\b[^>]*id=["']Item\d+["']/gi) || [];
+
+    // Verifica possíveis sinais da proteção TSPD
+    const encontrouTSPD = /TSPD/i.test(html);
+
+    // Devolve informações de diagnóstico
     return resposta.status(200).json({
-      mensagem: "Consulta realizada com sucesso!",
       statusHTTP: consulta.status,
-      pokemon: dados.name,
-      id: dados.id,
-      altura: dados.height,
-      peso: dados.weight,
-      tipos: dados.types.map((tipo) => tipo.type.name),
+      tipoConteudo: consulta.headers.get("content-type"),
+      tamanhoHTML: html.length,
+      encontrouTabela,
+      quantidadeProdutos: produtos.length,
+      encontrouTSPD,
     });
   } catch (erro) {
     console.error("Erro na consulta:", {
@@ -40,7 +66,7 @@ module.exports = async function (requisicao, resposta) {
     });
 
     return resposta.status(500).json({
-      erro: "Não foi possível consultar a PokeAPI.",
+      erro: "Não foi possível consultar a SEFAZ.",
       detalhe: erro.message,
       causa: erro.cause?.message || null,
       codigo: erro.cause?.code || null,
