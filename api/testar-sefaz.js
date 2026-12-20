@@ -1,13 +1,13 @@
 module.exports = async function (requisicao, resposta) {
-  // Aceita somente requisições POST
-  if (requisicao.method !== "POST") {
+  // Aceita somente requisições GET
+  if (requisicao.method !== "GET") {
     return resposta.status(405).json({
       erro: "Método não permitido.",
     });
   }
 
-  // Recebe a chave da nota fiscal
-  const chave = requisicao.body?.chave;
+  // Recebe a chave diretamente da URL
+  const chave = requisicao.query.chave;
 
   // Valida se a chave possui 44 números
   if (!/^\d{44}$/.test(chave || "")) {
@@ -24,17 +24,10 @@ module.exports = async function (requisicao, resposta) {
 
     url.searchParams.set("p", `${chave}|3|1`);
 
-    console.log("Iniciando consulta à SEFAZ:", url.hostname);
-
-    const inicio = Date.now();
+    console.log("Iniciando consulta à SEFAZ:", url.toString());
 
     // Consulta a SEFAZ
     const consulta = await fetch(url);
-
-    console.log("Resposta recebida da SEFAZ!", {
-      status: consulta.status,
-      duracao: Date.now() - inicio,
-    });
 
     // Recebe o HTML
     const html = await consulta.text();
@@ -48,7 +41,6 @@ module.exports = async function (requisicao, resposta) {
     // Verifica possíveis sinais da proteção TSPD
     const encontrouTSPD = /TSPD/i.test(html);
 
-    // Devolve informações de diagnóstico
     return resposta.status(200).json({
       statusHTTP: consulta.status,
       tipoConteudo: consulta.headers.get("content-type"),
